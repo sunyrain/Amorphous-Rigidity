@@ -1,0 +1,39 @@
+[
+  {
+    "code": "000000",
+    "soft": true,
+    "rows": 1110,
+    "n": 1110,
+    "crossing": 58,
+    "skipped": [],
+    "tested": 991,
+    "enough": true,
+    "order0": 28,
+    "order1": 27,
+    "prime": 1000000007,
+    "reduced": [
+      10320347,
+      243693537,
+      338936782,
+      1
+    ]
+  },
+  {
+    "code": "000100",
+    "soft": false,
+    "rows": 1116,
+    "n": 1113,
+    "crossing": 58,
+    "skipped": [],
+    "tested": 994,
+    "enough": true,
+    "order0": 31,
+    "order1": 25,
+    "prime": 1000000007,
+    "reduced": [
+      664159080,
+      857258533,
+      1
+    ]
+  }
+]

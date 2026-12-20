@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Keep the archived and derived data byte-for-byte reproducible.
+research/data/** -text whitespace=cr-at-eol
+*.zip binary
+*.gz binary
+*.ogg binary
+*.pdf binary
