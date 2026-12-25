@@ -1,0 +1,132 @@
+\newpage
+\pdfbookmark[0]{Unknown in-plane offset}{offset}
+\partitle{5\quad A common error in the shear angle}
+Suppose every ordered pair is implemented as
+\[
+ a'=a\cos\delta+n\sin\delta,\qquad n'=-a\sin\delta+n\cos\delta .
+\]
+The unknown angle $\delta$ is the same in each pair's own plane. A rigid rotation of the entire apparatus would already preserve the six-query rule.
+
+\textbf{Theorem.} Fix all pairs and all real weights before observing the data. For the weighted sum to equal $\av$ for every $\delta,\mathcal A,\tau$, the minimum number $N$ satisfies
+\[
+ \boxed{11\le N\le 12.}
+\]
+Section 6 gives equal weights. The signed lower bound here concerns fixed linear rules. The possibility of eleven in general remains open.
+
+\head{A moment criterion}
+Put $u=a+\mathrm i n$, $b=a\times n$ and $Z=uu^\top/2=-H+\mathrm iD$. In orthonormal coordinates on $V$ regard $Z$ as a complex column. The offset multiplies it by $e^{-2\mathrm i\delta}$. Comparing the second harmonic in stress and the fourth and constant harmonics in the quadratic response gives the equivalent conditions
+\begin{equation}
+ \sum w_j Z_j=0,\qquad \sum w_j Z_j Z_j^\top=0,\qquad
+ \operatorname{Re}\sum w_j Z_j Z_j^*=\one/5 .\label{zcond}
+\end{equation}
+Here $*$ includes conjugation. Indeed the implemented $D'$ is the imaginary part of the rotated $Z$. The last identity gives $\sum w_j=1$ by the trace. It is equivalent to
+\begin{equation}
+ \sum w_j (x\cdot b_j)^4=|x|^4/5\qquad (x\in\R^3).\label{ax}
+\end{equation}
+Write $s_k=\sum w_j(x\cdot b_j)^k$. Testing the last identity of \eqref{zcond} on $Y=xx^\top-|x|^2I/3$ gives $s_4=2|x|^2s_2-7|x|^4/15$, since $|Z:Y|^2=(|x|^2-(x\cdot b)^2)^2/4$. The Laplacian gives $12s_2=28s_2-16|x|^2/3$, hence \eqref{ax}. Conversely \eqref{ax} implies $s_2=|x|^2/3$ by the Laplacian. For any $Y\in V$, expansion in the frame $a,n,b$ gives
+\[
+ |Z:Y|^2=\|Y\|^2/2-|Yb|^2+(b^\top Y b)^2/4 .
+\]
+Polarizing \eqref{ax} gives, for every real symmetric $Y$, the identity
+\[
+ \sum w_j(b_j^\top Yb_j)^2=((\tr Y)^2+2\tr(Y^2))/15 .
+\]
+Thus for traceless $Y$ the weighted average of $|Z:Y|^2$ is
+$(1/2-1/3+1/30)\|Y\|^2=\|Y\|^2/5$, as required.
+
+\newpage
+\pdfbookmark[0]{Lower bound and construction}{rings}
+\partitle{6\quad Why eleven are necessary}
+The last quadratic form on all symmetric matrices is positive definite in dimension six. At least six distinct unoriented axes $b$ must occur with nonzero weights. Any five distinct axes give linearly independent columns $Z$ over $\mathbb C$. To see this, the projective null vector $u$ determines its oriented normal, since complex scaling preserves the orientation of the real and imaginary frame. After rotating coordinates away from finitely many poles, write $u$ up to scale as
+\[
+ (1-z^2,\ \mathrm i(1+z^2),\ 2z)^\top .
+\]
+Indeed normalize $u_1-\mathrm i u_2=2$ and use $u^\top u=0$. Pairwise products of $u_1\pm\mathrm i u_2$ and $u_3$ span the powers $1,z,\ldots,z^4$. Independence follows by Vandermonde.
+
+Delete zero weights. In $\mathbb C^N$ use the nondegenerate bilinear form $\sum w_j x_j y_j$. The all-ones vector has square one. By \eqref{zcond} the five-dimensional row space of the matrix of columns $Z_j$ lies in its nondegenerate orthogonal complement and pairs to zero with itself. Thus $5\le (N-1)-5$. \qed
+
+\head{Twelve explicit settings}
+Let $t=1/\sqrt5$, $r=2/\sqrt5$, $c=(1+t)^2/4=(3+\sqrt5)/10$. Choose acute angles by
+\[
+ \cos\alpha=\sqrt{(1+5c^2)/(60c^2)},\qquad \cos\beta=5c\cos\alpha.
+\]
+Both cosines lie in $(0,1)$ since $1/55<c^2<7/25$. For each sign $\epsilon=\pm1$ use five azimuths $\varphi=\varphi_0+2\pi j/5$, $0\le j<5$, with $\varphi_0=0$ for $+$ and $(\pi+4\alpha)/5$ for $-$. Take the real and imaginary parts of the following columns as $a,n$ respectively:
+\[
+ u_\text{ring}=e^{\mathrm i(\varphi+\epsilon\alpha/2)}
+ \begin{pmatrix}t\cos\varphi-\mathrm i\sin\varphi\\
+ t\sin\varphi+\mathrm i\cos\varphi\\-r\end{pmatrix},\qquad
+ u_\text{pole}=e^{\mathrm i(\pi+\epsilon\beta)/2}(1,\mathrm i,0)^\top .
+\]
+Use one pole per sign and average all twelve readings. The normals on the rings are $(r\cos\varphi,r\sin\varphi,t)$. The two polar normals are $e_3$. Azimuthal averaging removes all nonconstant harmonics through degree four. The axial moments $(10t^k+2)/12$ are $1/3,1/5$ at $k=2,4$, proving \eqref{ax} by rotational averaging about $e_3$.
+
+For $u_\pm=(1,\pm\mathrm i,0)^\top$, the unphased ring column is
+$(1+t)e^{-\mathrm i\varphi}u_+/2+(t-1)e^{\mathrm i\varphi}u_-/2-r e_3$.
+Restoring the phase gives frequencies $0,2,1$. In the second and fourth tensor powers only frequencies zero and possibly five survive the ring average. At five the two rings cancel since
+$e^{2\mathrm i\alpha}+e^{-2\mathrm i\alpha}e^{\mathrm i(\pi+4\alpha)}=0$.
+At zero, including the poles, the coefficients of the powers of $u_+$ are
+\[
+ 10c\cos\alpha-2\cos\beta=0,\qquad
+ 10c^2\cos(2\alpha)+2\cos(2\beta)=0 .
+\]
+This proves the two remaining conditions of \eqref{zcond}. \qed
+
+\newpage
+\pdfbookmark[0]{Eleven settings in two rings}{eleven}
+\partitle{7\quad Can the two poles be merged?}
+Consider two positive-weight pentagons of the preceding ring form, each uniform within its own ring, with arbitrary azimuthal origins, heights $t_i\in(-1,1)$, radii $\sqrt{1-t_i^2}$, total weights $w_i$ and unit phase factors $z_i$ on $Z$ in place of $e^{\mathrm i\epsilon\alpha}$. Give one north-pole setting weight $p>0$. By a common phase change normalize its factor on $Z$ to $-1$. Write $c_i=(1+t_i)^2/4$. The two zero-frequency requirements are
+\[
+ w_1c_1z_1+w_2c_2z_2=p,\qquad
+ w_1c_1^2z_1^2+w_2c_2^2z_2^2=-p.
+\]
+The $z_i$ cannot both be real by the second equation. Taking imaginary parts in the first and then the second gives
+\[
+ c_i\operatorname{Re}z_i=h=p/(1-p),\qquad
+ w_1\sqrt{c_1^2-h^2}=w_2\sqrt{c_2^2-h^2}.
+\]
+The component $u_3^3(u_1+\mathrm i u_2)$ at frequency five also requires equal magnitudes
+$w_i(1-t_i^2)^{3/2}(1-t_i)$. Dividing gives equal values of a strictly increasing function. Indeed for $c(t)=(1+t)^2/4>h$,
+\[
+ \frac{\dd}{\dd t}\log\frac{\sqrt{c(t)^2-h^2}}{(1-t^2)^{3/2}(1-t)}
+ =\frac{2c(t)^2}{(1+t)(c(t)^2-h^2)}+\frac{3t}{1-t^2}+\frac1{1-t}
+ \ge\frac{3+2t}{1-t^2}>0 .
+\]
+Thus heights and weights coincide. The two axial moments give $t^2=1/5$, $p=1/6$. The real part of the second phase equation would give $c^2=2h^2+h=7/25$, impossible for either sign of $t$. This rules out this eleven-point family only. \qed
+
+\head{Sensitivity of the original six}
+Let $a_0$ be the Hilbert--Schmidt norm of the traceless part of $\mathcal A$ as an operator, and $b_0=\|\tau\|$. For fixed norms the largest absolute bias of the original rule is
+\begin{equation}
+ a_0\sqrt{\frac{5(1-\cos4\delta)^2+4\sin^24\delta}{2400}}
+       +b_0\frac{|\sin2\delta|}{\sqrt{10}} .\label{bias}
+\end{equation}
+Use $D_i,H_i$ for the zero-angle tensors of the cyclic planes. Pairing the two nominal angles as in Section 2 gives the quadratic moment error
+\[
+ \frac{\cos4\delta-1}{10}\frac{\sum_i(D_i\otimes D_i-H_i\otimes H_i)}3
+ +\frac{\sin4\delta}{10}\frac{\sum_i(D_i\otimes H_i+H_i\otimes D_i)}3 .
+\]
+The first averaged operator has eigenvalues $1/6,-1/4$ on the off-diagonal and diagonal blocks. The second exchanges blocks with squared norm $1/6$. They are orthogonal. The stress residual is $-\sqrt{3/5}\sin(2\delta)\sum_i D_i/3$. Aligning each coefficient with its residual attains \eqref{bias}.
+
+\newpage
+\pdfbookmark[0]{Noise and verification}{noise}
+\partitle{8\quad Residual angle errors and noise}
+\head{Different errors in different planes}
+Let the actual angles in the twelve-setting rule be $\delta+e_j$. Denote the difference between the largest and smallest eigenvalues of $\mathcal A$ by $\Delta$. Then
+\[
+ |\widehat K-\av|\le\frac1{12}\sum_{j=1}^{12}
+ \left(\tfrac{\Delta}{2}|\sin 2e_j|+\sqrt2\|\tau\|\,|\sin e_j|\right).
+\]
+Indeed, compare each term with its value at the common offset. The unit vector $\sqrt2 D$ rotates through $2e_j$ in its strain plane. The difference of its two unit rank-one projectors has eigenvalues $\pm|\sin 2e_j|$ on that plane, and $D$ itself has squared norm $1/2$. The norm of the difference of the two $H$ tensors is $\sqrt2|\sin e_j|$. Applying the triangle inequality proves the bound.
+
+If $\delta$ is fixed and the two moments $\mathbb E e^{2\mathrm i e_j}$ and $\mathbb E e^{4\mathrm i e_j}$ are common to all settings, the estimator is unbiased. Taking expectations multiplies the two vanishing harmonic sums in \eqref{zcond} by common factors and leaves the constant term unchanged. This argument allows dependence between the errors.
+
+\head{Independent readout noise}
+With one common angle and independent, centered additive errors of variance $\sigma^2$, the arithmetic mean has variance $\sigma^2/12$. Every exact linear rule on twelve settings has weights summing to one, so its variance is at least this large by Cauchy--Schwarz.
+
+For Gaussian noise this is also the minimax squared error on the whole response class for twelve readings, even with adaptive directions. Restrict to $\mathcal A=2m\one$ and $\tau=0$. Every answer is an independent $N(m,\sigma^2)$ observation irrespective of the chosen direction, and $\av=m$. A prior $m\sim N(0,L^2)$ gives Bayes risk
+$(L^{-2}+12/\sigma^2)^{-1}$. Letting $L\to\infty$ proves the lower bound. Correlated sensor drift requires a different variance calculation.
+
+\head{Checks and revision history}
+The accompanying \texttt{check\_shears.py} evaluates the phase identities symbolically and generates the numerical settings in \texttt{shear-directions.csv}. It forms real response tensors at 1,025 offsets, checks \eqref{bias} and tests the perturbation bound on 2,048 examples. The analytic formulas in Section 6 define the settings before rounding. The computations are checks of these formulas and cannot establish the universal lower bound.
+
+Sections 1--4 retain the calibrated results of
+\href{https://doi.org/10.5281/zenodo.25622186}{version 0.1.0}.
+Sections 5--8 add the common-offset model, its bounds and noise analysis. The measurement count concerns exact scalar responses at a fixed state. It gives no criterion for an equilibrium glass transition.

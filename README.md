@@ -2,6 +2,10 @@
 
 ## 2026 年 12 月研究选编
 
+**剪切论文 v0.2.0**　[八页预印本](publications/2026-12/six-shears/six-shears.pdf) · [十二组方向坐标](publications/2026-12/six-shears/shear-directions.csv) · [Zenodo](https://doi.org/10.5281/zenodo.25627916)
+
+已校准方向时，六次读数最优。若每组方向在各自平面内有相同的未知角偏差，预设的线性公式至少要十一次，文中给出十二次等权方案。一般的十一次方案能否实现仍未解决。
+
 [选编导读与复算](publications/2026-12/README.md) · [网络刚度的可辨识极限](publications/2026-12/network-bounds/README.md) · [六方向剪切定理（英文 PDF）](publications/2026-12/six-shears/six-shears.pdf) · [六尺寸软球数据与方法](publications/2026-12/soft-sphere-benchmark/README.md)
 
 三项成果分别讨论参考弹簧网络、一般方向响应的精确求积与有限时间软球模拟。它们没有判定三维自由粒子在正温下是否会形成无相干衍射峰且具有永久刚度的平衡相。下方保留早期网络研究的阅读顺序。

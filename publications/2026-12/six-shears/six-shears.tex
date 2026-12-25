@@ -2,7 +2,15 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb}
 \usepackage[margin=26mm,top=27mm,bottom=26mm]{geometry}
-\usepackage{xcolor}
+\usepackage{xcolor,fancyhdr,microtype}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Directional shear measurements}
+\fancyhead[R]{\small\color{teal}Jiangjie Qiu\quad / \quad v0.2.0}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint \enspace $\cdot$ \enspace 25 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
 \definecolor{ink}{HTML}{14304B}
 \definecolor{teal}{HTML}{00645F}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,pdfauthor={Jiangjie Qiu},pdftitle={Six directed simple shears for an exact orientation average}]{hyperref}
@@ -20,20 +28,20 @@
 \newcommand{\one}{I_V}
 \newcommand{\qed}{\hfill$\square$}
 \newcommand{\refarx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\ifdefined\PlainBody\pagestyle{empty}\else\pagestyle{plain}\fi
+
 \raggedbottom
 \begin{document}
 {\fontsize{23}{27}\selectfont\bfseries\color{ink}Six directed simple shears for an\\exact orientation average\par}
-{\large\color{teal}A sharp bound with unknown deviatoric stress\par}
+{\large\color{teal}Calibrated directions and a common in-plane angle error\par}
 \medskip
 {\bfseries Jiangjie Qiu}\quad Tsinghua University\quad
 \href{https://orcid.org/0009-0002-3658-4733}{\small ORCID 0009-0002-3658-4733}\par
-{\small Preprint v0.1.0\quad\href{https://doi.org/10.5281/zenodo.25622186}{doi:10.5281/zenodo.25622186}\quad
+{\small Preprint v0.2.0\quad\href{https://doi.org/10.5281/zenodo.25627916}{doi:10.5281/zenodo.25627916}\quad
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
 \medskip
 
 \textbf{Abstract.}
-What is the smallest number of exact scalar shear measurements needed to determine a rotational mean? For a quadratic response on traceless symmetric strains plus a directional stress term, six measurements suffice and five fail. The lower bound allows signed weights, nonlinear decoding and deterministic adaptive sampling. It follows from a rank contradiction for three Gram matrices. An independent scalar stress reading reduces the minimum to five. These statements concern a specified class of directional functions at one fixed state and time.
+For a quadratic response on traceless symmetric strains plus an unknown directional stress term, six calibrated directed measurements recover the rotational mean. Five fail even with deterministic adaptation and nonlinear decoding. One additional stress scalar reduces the minimum to five. With a common unknown in-plane angle offset, a fixed linear rule needs at least eleven readings. We construct twelve equal-weight settings and quantify the sensitivity of the original six.
 
 \head{1\quad The quantity being measured}
 Let $V=\Sym_0(3)$ be the real five-dimensional space of symmetric traceless matrices with $A:B=\tr(A^\top B)$. A directed shear consists of ordered orthogonal unit vectors $a,n\in\R^3$. Define
@@ -97,7 +105,7 @@ The second identity follows by summing the three squared half-differences of tra
  =\frac13\left(\frac35\frac{P_{\rm off}}2+\frac25\frac{3P_{\rm diag}}4\right)
  =\one/10 .
 \]
-This proves both equations in \eqref{mom}. By contrast, querying both orders in each coordinate plane misses $Q(D)=\|P_{\rm diag}D\|^2$, whose rotational mean is $1/5$.
+This proves both equations in \eqref{mom}. Querying both orders in each coordinate plane misses $Q(D)=\|P_{\rm diag}D\|^2$, whose rotational mean is $1/5$.
 
 \newpage
 \partitle{3\quad Why five cannot suffice}
@@ -152,7 +160,7 @@ Axial rotations split $V$ into a one-dimensional invariant space proportional to
  2(\|De_3\|^2-D_{33}^2)=\tfrac12(p+q-4pq)=\tfrac15,\qquad
  \tfrac12-\tfrac1{10}-\tfrac15=\tfrac15 .
 \]
-Products have frequencies at most four. The five equally spaced rotations cancel each nonconstant harmonic, average both two-dimensional blocks isotropically and remove cross terms. The second moment of $D$ is $\one/10$. Also $H_{33}=-h$, so the five rotated $H$ average to $(h/2)\operatorname{diag}(1,1,-2)$, which gives the correction in \eqref{five}. Varying only the quadratic form still requires the first rank-five moment in \eqref{mom}. \qed
+Products have frequencies at most four. The five equally spaced rotations cancel each nonconstant harmonic, average both two-dimensional blocks isotropically and remove cross terms. The second moment of $D$ is $\one/10$. Also $H_{33}=-h$, so the five rotated $H$ average to $(h/2)\operatorname{diag}(1,1,-2)$, which gives the correction in \eqref{five}. The quadratic term alone still requires rank five. \qed
 
 \head{Interpretation and checks}
 The minimum applies to unrestricted coefficients. A cubic ensemble may have fewer unknowns. The six-direction rule uses positive weights summing to one, so a uniform absolute error bound on its six inputs also bounds the error of the mean. It gives no precision guarantee for obtaining zero-strain tangents from finite load increments. The accompanying \texttt{verify.py} checks the moments, harmonic cancellation, coefficients of \eqref{gram} and the rank of an explicit rational sampling set. The impossibility argument is analytic.
@@ -162,4 +170,5 @@ The minimum applies to unrestricted coefficients. A cubic ensemble may have fewe
 [1] A. N. Norris. The isotropic material closest to a given anisotropic material. \refarx{cond-mat/0509705}.\par
 [2] G.-Y. Li, A. L. Gower and M. Destrade. An ultrasonic measurement of stress in steel without calibration: the angled shear wave identity. \refarx{2008.00776}.\par
 [3] J. D. McEwen, M. B\"uttner, B. Leistedt, H. V. Peiris and Y. Wiaux. A novel sampling theorem on the rotation group. \refarx{1508.03101}.\par}
+\input{offset.tex}
 \end{document}
