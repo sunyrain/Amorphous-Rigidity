@@ -1,5 +1,11 @@
 # 非晶网络的结构可辨识性与玻璃刚性转变
 
+## 2026 年 12 月研究选编
+
+[选编导读与复算](publications/2026-12/README.md) · [网络刚度的可辨识极限](publications/2026-12/network-bounds/README.md) · [六方向剪切定理（英文 PDF）](publications/2026-12/six-shears/six-shears.pdf) · [六尺寸软球数据与方法](publications/2026-12/soft-sphere-benchmark/README.md)
+
+三项成果分别讨论参考弹簧网络、一般方向响应的精确求积与有限时间软球模拟。它们没有判定三维自由粒子在正温下是否会形成无相干衍射峰且具有永久刚度的平衡相。下方保留早期网络研究的阅读顺序。
+
 **先读[离最初的目标还有多远](RESULTS.md)。** 给定一块玻璃的有效约束和参考结构，可以判定松弛以后还剩多少承载。只给平均配位 2.4，即使补上链长分布、零模密度和任意预先指定的有限阶原子结构统计，仍然可以在三维强网中得到相反的承载结果。真实样品的转变成分及 GPa 预测仍待解决。
 
 [哪些结构信息决定刚性](RIGIDITY.md) · [按原三层目标验收](REVIEW.md) · [前沿、AI 研究与先例](research/FRONTIER_UPDATE.md)
