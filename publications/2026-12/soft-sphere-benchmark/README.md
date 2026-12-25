@@ -2,17 +2,23 @@
 
 **[Jiangjie Qiu](https://orcid.org/0009-0002-3658-4733) · Tsinghua University · 25 December 2026 · [doi:10.5281/zenodo.25622206](https://doi.org/10.5281/zenodo.25622206)**
 
-OpenAI Codex assisted with the simulation workflow, numerical analysis, verification and writing. See [terms for the data, text and code](LICENSE.txt). Download and extract [the complete dataset](https://zenodo.org/records/25622206/files/soft-sphere-benchmark-0.1.0.zip?download=1) for the optional frame-level checks.
+OpenAI Codex assisted with the simulation workflow, numerical analysis, verification and writing. See [terms for the data, text and code](LICENSE.txt). The [Zenodo record](https://zenodo.org/records/25622206) contains an analysis ZIP and twelve parts of the time series.
 
 **Finite-size benchmark, version 0.1.0.** The two preparation protocols yield 272 starts across six periodic boxes. Each start has two zero-field, displacement-only continuations. The statistics use a start as the unit of replication. The release covers measured observables and the reduction to tables. See [Methods](METHODS.md) for the potential, timing, definitions and scope.
 
 ## Reproduce the numerical results
 
-The small tables require only Python 3. The data archive also contains `observables.npz`. With NumPy installed, the third command checks the reductions against these per-frame records. Run from this directory after unpacking.
+The small tables require only Python 3. Run these commands from this directory.
 
 ```sh
 python -B reproduce.py
 python -B reproduce.py --all
+```
+
+For the optional per-frame check, download all twelve `observables.npz.partNN` files from [Zenodo](https://zenodo.org/records/25622206) into one folder. The [restoration script](join.py) verifies the parts and the assembled file by SHA-256. If you already have the assembled `observables.npz` beside the script, you can skip the first command. The second command requires NumPy.
+
+```sh
+python -B join.py /path/to/parts
 python -B reproduce.py --raw observables.npz
 ```
 
